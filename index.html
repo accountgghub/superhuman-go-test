@@ -3,16 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neon Pursuit</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#070811">
+  <title>Neon Run — Wanted</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div id="hud">
-    <strong>NEON PURSUIT</strong>
-    <span>WASD / Arrows: drive · Space: handbrake</span>
-    <span id="status">Evade the police!</span>
+  <main id="game-shell">
+    <div id="game-root"></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Neon Run home">
+    <span class="brand-mark">N</span>
+    <span>NEON<span class="brand-accent">RUN</span></span>
+  </a>
+  <div class="topbar-right">
+    <span class="live-dot"></span>
+    <span class="topbar-label">NIGHT CITY</span>
+    <span class="topbar-divider"></span>
+    <span class="topbar-label">SECTOR 09</span>
   </div>
-  <div id="message">NEON PURSUIT<br><small>Press any key to start</small></div>
-  <script type="module" src="game.js"></script>
+</header>
+
+<section class="mission">
+  <div class="eyebrow"><span class="eyebrow-line"></span> ACTIVE PURSUIT</div>
+  <h1>STAY <span>ALIVE.</span></h1>
+  <p>They want your ride. Don’t let them have it.</p>
+</section>
+
+<section class="hud-card status-card">
+  <div class="card-heading">
+    <span class="card-label">VEHICLE STATUS</span>
+    <span class="status-tag"><span class="live-dot"></span> OPERATIONAL</span>
+  </div>
+  <div class="health-row">
+    <span>INTEGRITY</span>
+    <span id="health-value">100%</span>
+  </div>
+  <div class="meter"><div id="health-fill"></div></div>
+  <div class="stat-grid">
+    <div><span class="stat-label">SCORE</span><strong id="score-value">000000</strong></div>
+    <div><span class="stat-label">PURSUIT</span><strong id="wanted-value">LEVEL 01</strong></div>
+  </div>
+</section>
+
+<section class="hud-card controls-card">
+  <div class="card-heading"><span class="card-label">CONTROL SYSTEM</span></div>
+  <div class="control-row"><span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>DRIVE</span></div>
+  <div class="control-row"><span class="key-group"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span>ALTERNATE</span></div>
+  <div class="control-row"><span class="key-group"><kbd class="wide-key">SPACE</kbd></span><span>FIRE</span></div>
+  <div class="control-row"><span class="key-group"><kbd class="wide-key">SHIFT</kbd></span><span>HANDBRAKE</span></div>
+</section>
+
+<section class="speed-panel">
+  <div class="speed-caption">VELOCITY</div>
+  <div class="speed-line"><strong id="speed-value">000</strong><span>KM/H</span></div>
+  <div class="speed-meter"><i id="speed-fill"></i></div>
+</section>
+
+<div class="reticle" aria-hidden="true"><i></i><b></b></div>
+<div class="toast" id="toast">PRESS ANY KEY TO START</div>
+
+<footer class="footer">
+  <span>NEON RUN <i>•</i> PROTOTYPE BUILD 01</span>
+  <span class="footer-right">WASD TO DRIVE <i>•</i> SPACE TO FIRE</span>
+</footer>
+
+<div id="overlay" class="overlay">
+  <div class="overlay-card">
+    <div class="overlay-kicker"><span class="live-dot"></span> WANTED — SECTOR 09</div>
+    <h2 id="overlay-title">THE CITY<br><span>IS YOURS.</span></h2>
+    <p id="overlay-copy">Drive hard. Shoot straight. Don’t let the cops box you in.</p>
+    <button id="start-button" type="button">START ENGINE <span>→</span></button>
+    <div class="overlay-hint">WASD / ARROWS TO DRIVE <i>•</i> SPACE TO FIRE</div>
+  </div>
+</div>
+
+  </main>
+  <script type="module" src="./game.js"></script>
 </body>
 </html>
